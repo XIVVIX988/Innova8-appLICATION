@@ -166,20 +166,20 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-screen bg-[#FAFAFF] text-[#0A0A2E] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200/90 bg-white z-30">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+      <aside className="group/sidebar hidden lg:flex lg:w-16 hover:lg:w-64 focus-within:lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200/90 bg-white z-30 overflow-hidden transition-[width] duration-200 ease-out">
+        <div className="flex items-center justify-between px-4 py-4 border-b border-slate-100 min-h-[65px]">
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="cursor-pointer focus:outline-none"
           >
-            <BrandLockup compact />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden"><BrandLockup compact /></span>
           </button>
           <button
             type="button"
             onClick={() => setShowLanding(true)}
             title="View Public Brand Overview"
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-[#7B2FFF] hover:text-[#7B2FFF] transition cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:border-[#7B2FFF] hover:text-[#7B2FFF] transition cursor-pointer opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100"
           >
             <Globe className="h-3 w-3" />
             About
@@ -187,7 +187,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
 
         <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 whitespace-nowrap">
             Workspace Navigation
           </div>
           {navItems.map((item) => {
@@ -198,19 +198,19 @@ export const AppShell: React.FC<AppShellProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer ${
+                className={`w-full flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer ${
                   active
                     ? 'bg-[#0A0A2E] text-white shadow-xs'
                     : 'text-slate-700 hover:bg-slate-100/80 hover:text-[#0A0A2E]'
                 }`}
               >
-                <span className="flex items-center gap-3">
-                  <Icon className={`h-4 w-4 ${active ? 'text-[#00D4FF]' : 'text-slate-500'}`} />
-                  {item.label}
+                <span className="flex min-w-0 items-center gap-3">
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#00D4FF]' : 'text-slate-500'}`} />
+                  <span className="whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">{item.label}</span>
                 </span>
                 {item.badge && (
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`ml-auto rounded-full px-2 py-0.5 text-[11px] font-semibold opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 ${
                       active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
                     }`}
                   >
@@ -223,23 +223,23 @@ export const AppShell: React.FC<AppShellProps> = ({
 
           {(canModerate || canCurate || isAdmin) && (
             <div className="pt-4 mt-4 border-t border-slate-100">
-              <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="px-3 pb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 whitespace-nowrap">
                 Governance &amp; Trust
               </div>
               <button
                 type="button"
                 onClick={() => handleNavClick('admin')}
-                className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer ${
+                className={`w-full flex items-center rounded-xl px-3 py-2.5 text-sm font-medium transition cursor-pointer ${
                   activeNav === 'admin'
                     ? 'bg-[#7B2FFF] text-white'
                     : 'text-[#5B1FCC] bg-[#7B2FFF]/5 hover:bg-[#7B2FFF]/10'
                 }`}
               >
-                <span className="flex items-center gap-3">
-                  <ShieldAlert className="h-4 w-4" />
-                  Admin &amp; Moderation
+                <span className="flex min-w-0 items-center gap-3">
+                  <ShieldAlert className="h-4 w-4 shrink-0" />
+                  <span className="whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">Admin &amp; Moderation</span>
                 </span>
-                <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#5B1FCC]">
+                <span className="ml-auto rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold text-[#5B1FCC] opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">
                   {currentRole.toUpperCase()}
                 </span>
               </button>
@@ -248,9 +248,9 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
 
         {/* AI Quota & Active Account Footer */}
-        <div className="border-t border-slate-100 p-4 space-y-3 bg-[#FAFAFF]">
+        <div className="border-t border-slate-100 p-2 space-y-3 bg-[#FAFAFF]">
           {currentUser && (
-            <div className="rounded-xl border border-slate-200/80 bg-white p-3">
+            <div className="rounded-xl border border-slate-200/80 bg-white p-3 opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 overflow-hidden">
               <div className="flex items-center justify-between text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
                   <Sparkles className="h-3.5 w-3.5 text-[#7B2FFF]" />
@@ -275,16 +275,16 @@ export const AppShell: React.FC<AppShellProps> = ({
           <button
             type="button"
             onClick={resetPilotDemoState}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-slate-300 hover:text-[#0A0A2E] transition cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:border-slate-300 hover:text-[#0A0A2E] transition cursor-pointer overflow-hidden whitespace-nowrap"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Reset Pilot Demo Data
+            <span className="opacity-0 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100">Reset Pilot Demo Data</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0 overflow-x-hidden">
+      <div className="flex-1 lg:pl-16 flex flex-col min-w-0 overflow-x-hidden">
         {/* Top Header */}
         <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur">
           <div className="flex items-center justify-between gap-2 px-3 sm:px-6 py-3">
