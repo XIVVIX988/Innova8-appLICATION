@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" fill="none">
+  <defs>
+    <linearGradient id="innova8Grad" x1="15" y1="10" x2="105" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A82FFF"/>
+      <stop offset="45%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#00D4FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="140" rx="28" fill="#0A0A2E"/>
+  <path d="M86 46C86 26 75 16 60 16C45 16 34 26 34 42C34 53 42 61 56 66C42 71 34 79 34 92C34 109 45 120 60 120C75 120 86 109 86 92C86 79 78 71 64 66C78 61 86 53 86 42Z" stroke="url(#innova8Grad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

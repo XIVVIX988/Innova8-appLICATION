@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-purple: #7B2FFF;
+    --brand-purple-dark: #5B1FCC;
+    --brand-indigo: #4F46E5;
+    --brand-cyan: #00D4FF;
+    --brand-navy: #0A0A2E;
+    --brand-navy-mid: #1A1A4E;
+    --brand-surface: #FAFAFF;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.innova8-gradient {
+  background: linear-gradient(135deg, #7B2FFF 0%, #4F46E5 45%, #00D4FF 100%);
+}
+
+.innova8-gradient-text {
+  background: linear-gradient(135deg, #7B2FFF 0%, #4F46E5 45%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.innova8-grid-bg {
+  background-image:
+    linear-gradient(rgba(123, 47, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123, 47, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
